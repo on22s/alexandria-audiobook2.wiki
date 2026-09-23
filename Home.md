@@ -15,6 +15,7 @@ Transform any book or novel into a fully-voiced audiobook using AI-powered scrip
 - [[Troubleshooting]] — Common issues and solutions
 - [[Setup and Serving]] — Project-specific setup and serving notes
 - [[Prompts and Adapters]] — Matched-prompt adapter rules and known results
+- [[Results]] — Consolidated model, quant, adapter, prompt, settings, and accuracy results
 - [[Evaluation Recipes]] — Reproducible evaluation procedures
 - [[Thunder Operations]] — Remote worker and queue operation
 - [[Hugging Face Releases]] — Public releases and provenance notes
