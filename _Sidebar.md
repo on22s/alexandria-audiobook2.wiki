@@ -1,33 +1,35 @@
-## Alexandria Audiobook
+## Alexandria Audiobook2
 
 **Start here**
 
-- [[Home]]
-- [[Setup and Serving]]
-- [[Troubleshooting]]
+- [Home](Home)
+- [Setup and serving](Setup-and-Serving)
+- [Troubleshooting](Troubleshooting)
 
-**Create audiobooks**
+**Make an audiobook**
 
-- [[Script Generation]]
-- [[Voice Types]]
-- [[Voice Reference]]
-- [[Batch Generation]]
-- [[Editor & Export]]
+- [Script generation](Script-Generation)
+- [Voice types](Voice-Types)
+- [Voice reference](Voice-Reference)
+- [Batch generation](Batch-Generation)
+- [Editor & export](Editor-&-Export)
 
 **Build voices**
 
-- [[Dataset Builder]]
-- [[Training Guide]]
+- [Dataset builder](Dataset-Builder)
+- [Training guide](Training-Guide)
 
 **Reference**
 
-- [[API Reference]]
+- [API reference](API-Reference)
 
-**Alexandria Audiobook 2**
+**Research**
 
-- [[Prompts and Adapters]]
-- [[Evaluation Recipes]]
-- [[Thunder Operations]]
-- [[Hugging Face Releases]]
+- [Which model for your card](Which-Model-For-Your-Card)
+- [Results](Results)
+- [Prompts and adapters](Prompts-and-Adapters)
+- [Evaluation recipes](Evaluation-Recipes)
+- [Thunder operations](Thunder-Operations)
+- [Hugging Face releases](Hugging-Face-Releases)
 
 [Repository](https://github.com/on22s/alexandria-audiobook2) · [Issues](https://github.com/on22s/alexandria-audiobook2/issues)

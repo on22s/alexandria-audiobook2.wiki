@@ -1,81 +1,73 @@
-# Alexandria Audiobook Generator
+# Alexandria Audiobook2 Wiki
 
-Transform any book or novel into a fully-voiced audiobook using AI-powered script annotation and text-to-speech.
+Alexandria Audiobook2 turns a book into an audiobook with a different voice for every
+character. A language model works out who says each line and how it should sound; a
+text-to-speech model (Qwen3-TTS) reads it; and you get an MP3 or a chaptered M4B.
 
-## Quick Navigation
+This fork measures every choice it makes. The research pages below say what was measured
+and how; the user-guide pages say how to use the app.
 
-- [[Voice Types]] — Custom, Clone, LoRA, Voice Design — when to use each
-- [[Voice Reference]] — Vocal direction lexicon and VoiceDesign prompt engineering findings
-- [[Training Guide]] — Create custom voice identities with LoRA fine-tuning
-- [[Dataset Builder]] — Build training datasets interactively with per-sample preview
-- [[Batch Generation]] — How batching works, performance tuning, benchmarks
-- [[Script Generation]] — LLM annotation pipeline, prompts, review pass
-- [[Editor & Export]] — Chunk editing, render modes, Audacity export
-- [[API Reference]] — REST endpoints with curl, Python, and JavaScript examples
-- [[Troubleshooting]] — Common issues and solutions
-- [[Setup and Serving]] — Project-specific setup and serving notes
-- [[Prompts and Adapters]] — Matched-prompt adapter rules and known results
-- [[Results]] — Consolidated model, quant, adapter, prompt, settings, and accuracy results
-- [[Evaluation Recipes]] — Reproducible evaluation procedures
-- [[Thunder Operations]] — Remote worker and queue operation
-- [[Hugging Face Releases]] — Public releases and provenance notes
+## Using the app
 
-## Overview
+- [Setup and serving](Setup-and-Serving) — connecting a language model, and serving
+  settings that were measured to work.
+- [Script generation](Script-Generation) — the three passes that turn text into a script,
+  the review pass, and prompts.
+- [Voice types](Voice-Types) — CustomVoice, Clone, LoRA and Voice Design, and when to use
+  each.
+- [Voice reference](Voice-Reference) — a vocabulary for voice descriptions and delivery
+  instructions, with test results.
+- [Batch generation](Batch-Generation) — how rendering is batched, and how to tune it.
+- [Editor & export](Editor-&-Export) — editing lines, render modes, merging and export.
+- [Troubleshooting](Troubleshooting) — common problems and fixes.
 
-Alexandria uses a multi-stage pipeline:
+## Building voices
 
-1. **Upload** a book (.txt, .md, or .epub)
-2. **LLM annotates** the text into a structured script with speakers, dialogue, and TTS directions
-3. **Configure voices** for each character — manually choose voice types, or click **Generate Personas** to auto-assign voices via LLM + VoiceDesign
-4. **Generate audio** using Qwen3-TTS (batched for speed)
-5. **Edit and refine** individual lines in the web editor
-6. **Export** as MP3, M4B with chapters, or per-speaker Audacity tracks
+- [Dataset builder](Dataset-Builder) — build a voice-training dataset with a preview of
+  every sample.
+- [Training guide](Training-Guide) — train a LoRA voice, with settings that worked.
 
-### Voice System
+## Reference
 
-Alexandria supports 5 voice types, each suited to different needs:
+- [API reference](API-Reference) — HTTP examples in curl, Python and JavaScript.
 
-| Type | Model | Best For | Batched? |
-|------|-------|----------|----------|
-| **Custom** | CustomVoice | Main characters (9 built-in voices with instruct control) | Yes |
-| **Clone** | Base | Characters needing a specific voice (from reference audio) | Yes |
-| **LoRA** | Base + adapter | Recurring characters needing a unique, persistent voice | Yes |
-| **Voice Design** | VoiceDesign | Minor/throwaway characters (voice from text description) | No (sequential) |
-| **Saved Design** | Base (clone) | Reusable designed voices assigned as clone references | Yes |
+## Research
 
-See [[Voice Types]] for detailed guidance on choosing and configuring each type.
+- [Which model for your card](Which-Model-For-Your-Card) — the best language model for
+  each amount of GPU memory, with speeds.
+- [Results](Results) — model, quant, prompt and adapter results in one place.
+- [Prompts and adapters](Prompts-and-Adapters) — the rules adapters must follow, and when
+  an adapter helps.
+- [Evaluation recipes](Evaluation-Recipes) — how an adapter evaluation is run.
+- [Thunder operations](Thunder-Operations) — running jobs on remote GPUs.
+- [Hugging Face releases](Hugging-Face-Releases) — what a public release must include.
 
-### Requirements
+## The one rule for adapters
 
-- [Pinokio](https://pinokio.computer/)
-- An LLM server: [LM Studio](https://lmstudio.ai/), [Ollama](https://ollama.ai/), [OpenAI API](https://platform.openai.com/), or any OpenAI-compatible API
-- GPU with 16+ GB VRAM recommended (NVIDIA or AMD)
+An adapter must be evaluated with the prompt it was trained on. A result under a different
+prompt is a transfer test, not a result for that adapter.
 
-No external TTS server required — Alexandria includes a built-in Qwen3-TTS engine. Model weights download automatically on first use (~3.5 GB).
+## Checking an installation
 
-### Installation
-
-1. Install [Pinokio](https://pinokio.computer/)
-2. Click **Download** and paste: `https://github.com/on22s/alexandria-audiobook2`
-3. Click **Install** to set up dependencies
-4. Click **Start** to launch the web interface
-
-### API Test Suite
-
-Alexandria includes an automated test script that verifies all major API endpoints:
+The repository includes a live API test suite. The safe way to run it starts a throwaway copy of
+the app with its own empty data folder, so your books and voices are never touched:
 
 ```bash
 cd app
-python test_api.py              # Quick tests (~37) — no TTS/LLM needed
-python test_api.py --full       # Full tests (~49) — requires running TTS + LLM
-python test_api.py --url URL    # Custom server URL (default: http://127.0.0.1:4200)
+python run_isolated_api_tests.py          # quick tests — no TTS or LLM needed
+python run_isolated_api_tests.py --full   # also tests generation — needs a GPU and an LLM
 ```
 
-Quick mode tests config round-trips, upload, scripts CRUD, voice config, chunks, status polling, voice design listing, LoRA models/datasets listing, dataset builder CRUD, and error handling — all without loading TTS models. Full mode adds script generation, audio generation, batch rendering, voice design preview, and LoRA testing. Useful for verifying the installation works or checking nothing broke after code changes.
+To test an app that is already running, use `python -m tests.test_api --url http://127.0.0.1:<port>`
+from the `app` folder — but note that it creates and deletes uploads, scripts and voice settings
+in that app's data. (Running `python tests/test_api.py` directly fails with
+`ModuleNotFoundError: utils`; it must be run with `-m` from `app`.)
 
-## Alexandria Audiobook 2 Research Notes
+- **Quick mode** (82 checks; 70 run, 12 need a GPU and an LLM) covers settings round-trips,
+  upload, the script library, voice settings, chunks, status polling, voice design, LoRA
+  listings, the dataset builder and error handling, without loading any model.
+- **Full mode** adds script generation, audio generation, batch rendering, voice design previews
+  and LoRA testing.
 
-This fork also documents reproducible attribution experiments and remote GPU
-operations. The adapter rule is strict: an adapter must be evaluated with the
-prompt shape it was trained on. A different prompt is a transfer test, not a
-matched adapter result.
+If quick mode passes but generation fails, the problem is loading the TTS model or reaching
+the language model, not the app itself.
