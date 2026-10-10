@@ -3,6 +3,8 @@
 **Start here**
 
 - [Home](Home)
+- [Install and first audiobook](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#installation)
+- [中文入门](https://github.com/on22s/alexandria-audiobook2/blob/main/README_CN.md#安装)
 - [Setup and serving](Setup-and-Serving)
 - [Troubleshooting](Troubleshooting)
 
