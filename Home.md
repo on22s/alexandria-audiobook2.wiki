@@ -19,6 +19,8 @@ and how; the user-guide pages say how to use the app.
   [contributor instructions](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#contributing) preserve the measurements,
   reproduction steps and development workflow. None is a prerequisite for making a book.
 
+- **日本語：**[日本語 Wiki](Home-JA)と[インストール・最初のオーディオブック](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#インストール)。
+
 ## Using the app
 
 - [Setup and serving](Setup-and-Serving) — connecting a language model, and serving
