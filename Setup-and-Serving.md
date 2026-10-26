@@ -1,7 +1,7 @@
 # Setup and serving
 
 The app talks to a language model through any OpenAI-compatible endpoint, on your own machine
-or on a remote one. The README's [first-launch section](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#first-launch-what-to-expect)
+or on a remote one. The README's [first-launch section](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#first-launch-what-to-expect)
 shows how to start llama.cpp, LM Studio, Ollama or a hosted API. This page covers the serving
 settings that were measured to matter.
 
@@ -39,8 +39,8 @@ models or unreadable metrics retain the fallback. The remote optimizer has a sep
 98,304-token/two-slot target; do not assume that target suits an arbitrary remote machine.
 Review its resources and settings before enabling remote optimization.
 
-Sources: [load profiles and guards](https://github.com/on22s/alexandria-audiobook2/blob/main/app/lmstudio_settings.py) and
-[book preflight and request budgeting](https://github.com/on22s/alexandria-audiobook2/blob/main/app/three_pass_generate.py). These describe
+Sources: [load profiles and guards](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/app/lmstudio_settings.py) and
+[book preflight and request budgeting](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/app/three_pass_generate.py). These describe
 current code, not a fresh hardware benchmark. The earlier model-card guidance reports a
 5,966-token attribution window, but no linked measurement establishes that as a maximum
 for every book, tokenizer, pipeline pass or completion budget. Treat the

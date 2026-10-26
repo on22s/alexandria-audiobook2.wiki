@@ -2,7 +2,7 @@
 
 The public adapters are in
 [Om22s/alexandria-qwen3-attribution](https://huggingface.co/Om22s/alexandria-qwen3-attribution).
-The full release checklist is [HF_MODEL_GUIDE.md](https://github.com/on22s/alexandria-audiobook2/blob/main/HF_MODEL_GUIDE.md).
+The full release checklist is [HF_MODEL_GUIDE.md](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/HF_MODEL_GUIDE.md).
 
 ## What may be published
 

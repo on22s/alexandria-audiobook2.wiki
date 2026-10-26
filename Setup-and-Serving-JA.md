@@ -2,7 +2,7 @@
 
 [日本語ホーム](Home-JA) · [English](Setup-and-Serving)
 
-アプリはローカルまたはリモートの LLM に OpenAI 互換 API で接続します。サーバー起動の例は [README の初回起動](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#初回起動)を参照してください。
+アプリはローカルまたはリモートの LLM に OpenAI 互換 API で接続します。サーバー起動の例は [README の初回起動](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#初回起動)を参照してください。
 
 ## 基本設定
 
@@ -19,7 +19,7 @@
 
 **Optimize LM Studio settings** のローカルのフォールバックは 8,192 トークン・1 スロットです。既知のモデルでは 16,384 / 32,768、場合によっては 2 スロットを選びますが、2 GiB の余裕を残す VRAM ガードが働きます。モデル不明や計測値を読めない場合はフォールバックを維持します。リモートの最適化は別の 98,304 トークン・2 スロット目標を持つため、任意のリモート機で安全と考えず、資源と設定を確認してください。
 
-これは [現行のロード設定](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/app/lmstudio_settings.py)と[事前確認・予算処理](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/app/three_pass_generate.py)の説明で、今回新しく測定したハードウェア性能ではありません。[モデル選択ガイド（英語）](Which-Model-For-Your-Card)のメモリー値も、記載された条件での測定です。
+これは [現行のロード設定](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/app/lmstudio_settings.py)と[事前確認・予算処理](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/app/three_pass_generate.py)の説明で、今回新しく測定したハードウェア性能ではありません。[モデル選択ガイド（英語）](Which-Model-For-Your-Card)のメモリー値も、記載された条件での測定です。
 
 ## Muse-Glimmer-30B
 

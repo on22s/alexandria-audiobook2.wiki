@@ -1,6 +1,6 @@
 # Alexandria Audiobook2 日本語 Wiki
 
-[English](Home) · [中文入門](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_CN.md) · 日本語
+[English](Home) · [中文入門](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_CN.md) · 日本語
 
 Alexandria Audiobook2 は本を登場人物ごとに異なる声で読み上げ、MP3 や章付き M4B に書き出すアプリです。LLM が台本の話者と演技指示を付け、Qwen3-TTS が音声を生成します。
 
@@ -8,7 +8,7 @@ Alexandria Audiobook2 は本を登場人物ごとに異なる声で読み上げ�
 
 ## ここから始める
 
-[日本語 README](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#インストール)でインストールし、[最初のオーディオブック](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#最初のオーディオブック)を試してください。[オリジナルの短い日本語サンプル](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/docs/examples/first-book-ja.txt)を保存してアップロードし、CustomVoice のプリセットで音声を生成・結合して MP3 をダウンロードします。研究の文書は初回利用の前提ではありません。
+[日本語 README](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#インストール)でインストールし、[最初のオーディオブック](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#最初のオーディオブック)を試してください。[オリジナルの短い日本語サンプル](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/docs/examples/first-book-ja.txt)を保存してアップロードし、CustomVoice のプリセットで音声を生成・結合して MP3 をダウンロードします。研究の文書は初回利用の前提ではありません。
 
 ## オーディオブックを作る
 
@@ -28,11 +28,11 @@ Alexandria Audiobook2 は本を登場人物ごとに異なる声で読み上げ�
 ## リファレンス
 
 - [API ガイド](API-Reference-JA)：curl の例、状態確認、認証、正本への案内。
-- [文書一覧（英語）](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/docs/README.md)：追加の利用・運用ガイド。
+- [文書一覧（英語）](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/docs/README.md)：追加の利用・運用ガイド。
 
 ## 研究と開発の正本（英語）
 
-[モデル選び](Which-Model-For-Your-Card)、[結果](Results)、[プロンプトとアダプター](Prompts-and-Adapters)、[評価手順](Evaluation-Recipes)、[Thunder 運用](Thunder-Operations)、[Hugging Face リリース](Hugging-Face-Releases)を参照してください。[GOALS](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/GOALS.md)、[RECIPES](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/RECIPES.md)、[実験索引](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/RESULTS_INDEX.md)は、目標、再現手順、個別の成果物を記録します。
+[モデル選び](Which-Model-For-Your-Card)、[結果](Results)、[プロンプトとアダプター](Prompts-and-Adapters)、[評価手順](Evaluation-Recipes)、[Thunder 運用](Thunder-Operations)、[Hugging Face リリース](Hugging-Face-Releases)を参照してください。[GOALS](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/GOALS.md)、[RECIPES](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/RECIPES.md)、[実験索引](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/RESULTS_INDEX.md)は、目標、再現手順、個別の成果物を記録します。
 
 アダプターは学習したプロンプトで評価してください。異なるプロンプトでの結果は、元の条件での結果とは区別する必要があります。
 

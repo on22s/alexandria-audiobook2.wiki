@@ -21,7 +21,35 @@ Each chunk can also be played, re-rendered on its own, and inserted or deleted.
    after an edit, trying a different instruction, or comparing voices.
 3. Or click **Render Pending** to render every chunk that still needs audio.
 
-## Rendering
+## Pronunciation
+
+### Correcting one pronunciation
+
+Open **Pronunciation**, load shared rules, and **Preview counts and line voices**.
+Choose a line and **Load line rules**. Enter the original spelling and spoken replacement,
+then **Find original spelling** and add the intended match as a draft. Matches refer to the
+text prepared for speech, after cue and symbol cleanup. The script itself stays unchanged.
+
+Review the draft, choose **Approved**, and **Preview line** before **Save line rules**.
+Draft and rejected rules do not affect speech. Approved occurrence rules take priority over
+shared rules for that occurrence; inserted replacements are never substituted a second time.
+Optional restrictions select the authored speaker, the exact assigned voice or ensemble,
+language, or engine mode. A phonetic hint needs an explicit spoken fallback for plain-text
+engines; otherwise the preview reports that it was bypassed.
+
+Saving line rules waits for active work to finish or be cancelled. Only changed effective
+speech makes a line pending, and its prior audio file is retained. Notes and inactive drafts
+keep existing audio. Changing language or engine mode also makes affected conditional lines
+pending. Preview does not load a TTS model; auditions above generate disposable audio using
+the chosen line voice. Listen to an audition and the rendered line to judge the reading.
+
+Rules belong to the current Editor line identities. Reordering a line preserves its rules;
+editing its text requires reviewing new matches. Loading or rebuilding a saved script creates
+new lines and does not transfer occurrence rules. Overlapping approved occurrences and stale
+matches are refused. A generated take records the applied and bypassed decisions with its
+audio revision, so later review notes cannot relabel an earlier performance.
+
+## Rendering audio
 
 - **Render Pending** renders every chunk that has no audio yet.
 - **Regenerate All** re-renders every chunk.
@@ -48,6 +76,53 @@ Each chunk can also be played, re-rendered on its own, and inserted or deleted.
 
   Both are set in the Setup tab.
 
+## Saved take snapshots
+
+Inspect a rendered line and open **Saved take snapshots**. Choose **Save this take**
+before changing its words, voice or seed, or regenerating it. This saves an immutable
+copy of the selected audio plus its recorded text, speaker, delivery, seed counter and available
+evidence. Use **This line's snapshots** to audition copies, or **All project snapshots**
+to find copies from earlier lines and book generations. Playback verifies the saved
+bytes and leaves the selected line audio unchanged.
+
+**Protect** prevents deletion. **Delete with undo** hides a snapshot from playback but
+keeps its bytes; **Undo deletion** restores it. **Remove permanently…** is a separate,
+confirmed action that frees storage and cannot be undone. Current, referenced and
+protected snapshot files cannot be removed. No automatic pruning runs.
+
+The project archive permits 16 records per book/line identity, 4,096 records and 1 GiB
+of payload in total. Each copy is limited to 64 MiB, mono/stereo and ten minutes.
+Metadata is limited to 128 KiB per record and 16 MiB per manifest, plus one bounded
+16 MiB pending metadata write. Deleted and interrupted copies count until explicitly
+removed. A failed or interrupted copy never replaces the selected audio; its charged
+incomplete record remains visible for cleanup. Unknown or damaged archive metadata
+is preserved for inspection instead of being silently repaired or pruned.
+
+**Automatic take history** is off by default. In Editor, open that section, choose
+**Refresh setting**, then **Turn on** to retain prior selected performances before
+regeneration. Archive limits still apply: if the prior take cannot be retained safely,
+regeneration is refused before replacing it. **Turn off** stops new automatic snapshots;
+existing snapshots remain, and a pending prior take stays protected until its replacement
+succeeds.
+
+On a supported host, ready snapshots with restoration evidence for the current book
+and line show **Check & restore**. The button starts an eligibility check; it does not
+guarantee the snapshot can be restored. Restoration verifies the saved audio and
+its original generation dependencies against the current line, retains the displaced
+take, and selects the saved performance without generating new speech. If the displaced
+take cannot be retained safely, restoration is refused. It does not
+change the authored script to fit an incompatible snapshot. Verified restoration is
+currently limited to built-in local CustomVoice on supported Linux hosts. The saved
+performance needs native publication evidence from rendering with synthesis windows
+and recovery enabled. Clone and LoRA internal-window recovery is a separate feature and
+does not qualify those snapshots for restoration.
+
+Ready, undeleted legacy recordings or snapshots without matching restoration evidence
+remain available for audition. Changes to text, voice, model settings or other recorded dependencies can
+make a snapshot ineligible for restoration. Loading a saved script creates new line
+identities; old snapshots remain in **All project snapshots** and are never assigned to
+new lines by position or text.
+
 ## Merging
 
 Click **Merge All** to join all chunks that have valid audio into one audiobook, in order,
@@ -67,6 +142,28 @@ pauses you hear. The result appears in the Result tab.
 **Export M4B** makes an audiobook file with chapter markers. You can set the **Title**,
 **Author**, **Narrator**, **Year**, **Description** and **Cover Image**, and choose
 **Per-chunk chapters**.
+
+### Export integrity checks
+
+The Result tab checks finished MP3, M4B and chapter audio before replacing an earlier
+delivery. These checks compare the encoded audio with an independent source-frame plan,
+decode it for damaged or non-finite samples, and check M4B chapter markers and authored
+book metadata. A failed or cancelled export preserves the earlier delivery.
+
+Under **Export integrity checks**, set the silence threshold and maximum unexpected gap
+for the next export. Long silence produces a warning by default; enable **Reject exports
+with unexpected long silence** to refuse it instead. Authored inter-line pauses are
+excluded. These checks do not certify speech content or pronunciation.
+
+**Show checks for this book** displays completed checks separately from rejected attempts,
+including frame counts and silence or chapter time ranges. Results are retained for this
+app session, up to 32 deliveries and 16 rejected attempts per export type. The view omits
+receipts when file metadata changes; opening it does not rehash or decode the audio.
+Its SHA-256 values describe the bytes at the completed check. Export publication itself
+checks complete file bytes and source identity.
+
+Audacity checks ZIP members, WAV headers, exact track frames, LOF/labels and archive CRCs.
+Its inactive-speaker gaps are intentional and are not classified as missing narration.
 
 ### Chapter files
 

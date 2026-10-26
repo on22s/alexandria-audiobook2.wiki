@@ -26,6 +26,44 @@ Each pass is checkpointed. A run can be paused, resumed after a crash or power c
 a snapshot of the finished part, or started over without losing your settings. The activity
 line under the Generate button shows the current step, unit, attempt and time left.
 
+Before generation, **Review character identities and source quotes** lets you
+approve stable character identities, aliases and source evidence for this book's
+cast. It supports explicit import reconciliation, merge/split decisions and exact
+undo. See the [character roster guide](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/docs/character-roster.md) for the workflow,
+source coordinates and recovery behavior.
+
+## Upload completion and recovery
+
+An upload becomes reusable only after its text is fully written. EPUB imports
+also finish their provenance companion before making the text available. Pending
+files stay private and count against the upload storage limit. Existing uploads
+are reused by content or preserved under their original names when names collide.
+
+Once a completed source is visible, cancelling its upload request or failing to
+select it as the active book leaves that source available. Another request may
+already have selected it. A completed provenance update to a reused source is
+also retained; a failure before writing it preserves the previous provenance.
+The error response does not mean the source was deleted. Check reusable uploads
+before uploading again. Selection validation failures leave the prior book unchanged.
+A late disk error or cancellation can arrive after a selection was saved; refresh
+and check the current book before retrying.
+
+A process crash before publication can leave a private `.source-upload-*.part`
+file and an unpaired `*.publication.json` companion. They remain quota-counted,
+are not offered as reusable sources, and are not automatically deleted. A retry
+skips an orphaned companion instead of attaching it to unrelated text. To recover,
+stop AA2 and preserve copies of these files for inspection, then re-upload the
+original source. Do not rename a private stage into the reusable library: it may
+contain only part of the upload. Remove retained files only after confirming no
+active or saved work depends on them and preserving anything needed for recovery.
+
+Publication requires an atomic move that refuses an existing destination. The
+implementation uses Windows rename, Linux `renameat2(RENAME_NOREPLACE)`, or
+macOS `renamex_np(RENAME_EXCL)`. An unavailable operation or unsupported filesystem
+fails without falling back to an overwrite or a partially visible copy. Native
+CI exercises complete publication, collisions and process-death boundaries on
+Linux, Windows and macOS; this is not a power-loss or every-filesystem guarantee.
+
 ## Script format
 
 The script is a JSON array:
@@ -151,7 +189,7 @@ consistency.
 `review_script.py --labels-only`) asks only for each line's speaker and delivery note and
 never rewrites the text, so a changed comma or a moved speech tag can no longer cost a batch
 its speaker fixes. It cannot split or merge lines; the normal review still can
-([details](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/labels-only-review.md)).
+([details](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/docs/features/labels-only-review.md)).
 
 **Batch review** can review a whole series of saved scripts at once, optionally finding
 nicknames first and running two passes (forward, then backward).
@@ -175,7 +213,7 @@ To change them:
 - **In Setup** — choose the attribution prompt variant, edit the text, and **Save as preset**.
   Presets survive restarts. `michel2_full` is the default. `michel2_spoken`, which asks only
   about the spoken lines, scored 70.1% against 63.6% on Qwen3-14B without an adapter (a local
-  three-book gold set) with about 3× less step-2 time ([details](https://github.com/on22s/alexandria-audiobook2/blob/main/docs/features/spoken-only-attribution.md)).
+  three-book gold set) with about 3× less step-2 time ([details](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/docs/features/spoken-only-attribution.md)).
   Other models are not measured yet; keep the prompt an attribution adapter was trained on.
   Hover the ⓘ beside any setting for what it does and, where measured, a recommendation.
 - **What the model will see** shows the exact messages step 2 would send.
@@ -194,7 +232,7 @@ attributing speech — and set the TTS **Language** to match.
 
 The measured recommendations — by GPU memory, with scores — are in
 [Which model for your card](Which-Model-For-Your-Card) and in the README's
-[Recommended LLM models](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#recommended-llm-models). In short:
+[Recommended LLM models](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#recommended-llm-models). In short:
 
 - **Qwen3.8-27B** at UD-Q3_K_XL is the most accurate local model that fits a 16 GB card.
 - **Qwen3.6-35B-A3B** is the fast choice: about as fast as an 8B model, about 11 points more

@@ -1,7 +1,7 @@
 # Evaluation recipes
 
 How an adapter evaluation is run. The measured settings and their evidence are in
-[RECIPES.md](https://github.com/on22s/alexandria-audiobook2/blob/main/RECIPES.md).
+[RECIPES.md](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/RECIPES.md).
 
 ## The paired setup
 
@@ -58,4 +58,4 @@ scores:
 - OpenRouter reported the requested model. Routing preferred Baseten, then Venice, with
   fallbacks; the provider's hardware was not observed.
 - Denominators and artifacts:
-  [RECIPES.md](https://github.com/on22s/alexandria-audiobook2/blob/main/RECIPES.md#september-22-follow-up-low-quant-adapter-and-nemotron-api-baselines).
+  [RECIPES.md](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/RECIPES.md#september-22-follow-up-low-quant-adapter-and-nemotron-api-baselines).

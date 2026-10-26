@@ -2,11 +2,11 @@
 
 [日本語ホーム](Home-JA) · [English](API-Reference)
 
-UI の操作は HTTP API からも実行できます。このページは基本の流れを日本語で案内します。声の全フィールド、ペルソナの状態指定、Dataset Builder、学習、Python / JavaScript の本全体の処理例は[英語の完全なガイド](API-Reference)、全ルートは[英語 README](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README.md#api-reference)を参照してください。起動中のアプリの `/docs` は対話式ドキュメント、`/openapi.json` はスキーマです。
+UI の操作は HTTP API からも実行できます。このページは基本の流れを日本語で案内します。声の全フィールド、ペルソナの状態指定、Dataset Builder、学習、Python / JavaScript の本全体の処理例は[英語の完全なガイド](API-Reference)、全ルートは[英語 README](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#api-reference)を参照してください。起動中のアプリの `/docs` は対話式ドキュメント、`/openapi.json` はスキーマです。
 
 ## 基本
 
-アドレスは `http://127.0.0.1:<port>` です。Pinokio は空きポートを選び、Docker は 4200 を使用します。以下の例の 4200 を実際のポートに変更してください。認証を設定した場合はすべての curl に `-u alexandria:your-secret` などの資格情報が必要です。[認証と公開設定](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#認証と外部からのアクセス)を参照してください。
+アドレスは `http://127.0.0.1:<port>` です。Pinokio は空きポートを選び、Docker は 4200 を使用します。以下の例の 4200 を実際のポートに変更してください。認証を設定した場合はすべての curl に `-u alexandria:your-secret` などの資格情報が必要です。[認証と公開設定](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#認証と外部からのアクセス)を参照してください。
 
 長時間の処理はバックグラウンドで開始します。`GET /api/status/<task>` の `running` が false になるまで確認し、成功・エラーのログも確認します。`GET /api/status/eta` は進捗と残り時間です。リクエスト受付だけで完了とは判断しません。
 

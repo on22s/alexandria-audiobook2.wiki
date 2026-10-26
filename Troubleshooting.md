@@ -13,7 +13,7 @@ Start with the logs. They almost always name the problem:
 - `logs/api/start.js/latest` — the launcher's log; `logs/sessions/` groups related install,
   start and helper runs.
 
-The README's [Troubleshooting](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#troubleshooting) section covers the launcher (Pinokio
+The README's [Troubleshooting](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#troubleshooting) section covers the launcher (Pinokio
 not reaching "Open Web UI"). This page covers the rest.
 
 ## Script generation
@@ -96,7 +96,7 @@ the reply.
 ### The model fails to load
 
 - Read the first traceback in `logs/api/audio-latest.log`.
-- Make sure there is enough GPU memory (see the README's [GPU compatibility](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#gpu-compatibility)).
+- Make sure there is enough GPU memory (see the README's [GPU compatibility](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#gpu-compatibility)).
 - As a last resort, set **Device** to `cpu` — much slower.
 - On an AMD APU the app uses fp32 automatically; if you forced `bf16`, remove it.
 

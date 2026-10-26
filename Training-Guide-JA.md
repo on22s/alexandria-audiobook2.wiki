@@ -4,7 +4,7 @@
 
 Qwen3-TTS Base に声の LoRA アダプターを学習させ、声を保ちながら感情・読み方を指定します。組み込みの声を使うだけなら学習は不要です。
 
-**学習率は 1e-6 から始め、5e-6 に上げないでください。** 本プロジェクトは高い学習率で声が止まらなくなる問題を報告しています。loss だけでは分からず、生成音声の試聴・停止検査が必要です。[正本の設定と根拠（英語）](Training-Guide#the-recipe-that-works)、[RECIPES](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/RECIPES.md)を参照してください。
+**学習率は 1e-6 から始め、5e-6 に上げないでください。** 本プロジェクトは高い学習率で声が止まらなくなる問題を報告しています。loss だけでは分からず、生成音声の試聴・停止検査が必要です。[正本の設定と根拠（英語）](Training-Guide#the-recipe-that-works)、[RECIPES](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/RECIPES.md)を参照してください。
 
 ## 手順
 
@@ -48,7 +48,7 @@ WAV は 24 kHz モノラル推奨で、他のサンプルレートは自動変�
 
 ### Voice Lab
 
-複数の声には Voice Lab を使えます。Preparer で朗読と文章を対応付け、重複除去、一括学習、プロファイル作成、命名へ進みます。[README のツール説明](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#声を作るツール)とリンク先のガイドを参照してください。
+複数の声には Voice Lab を使えます。Preparer で朗読と文章を対応付け、重複除去、一括学習、プロファイル作成、命名へ進みます。[README のツール説明](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#声を作るツール)とリンク先のガイドを参照してください。
 
 ### 保存形式
 

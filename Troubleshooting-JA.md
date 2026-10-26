@@ -2,7 +2,7 @@
 
 [日本語ホーム](Home-JA) · [English](Troubleshooting)
 
-まず Script の Generate 下の活動表示、`logs/api/<task>-latest.log`、`logs/llm_responses.log`・`logs/review_responses.log` を確認します。各応答を生んだリクエストは隣の `*.requests.log` に `request=` ID で記録されています。活動表示は待機理由、試行、残り時間を示します。ランチャーのログは `logs/api/start.js/latest`、関連セッションは `logs/sessions/` です。Pinokio の起動問題は [README](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#pinokio-が-open-web-ui-まで進まない)を参照してください。
+まず Script の Generate 下の活動表示、`logs/api/<task>-latest.log`、`logs/llm_responses.log`・`logs/review_responses.log` を確認します。各応答を生んだリクエストは隣の `*.requests.log` に `request=` ID で記録されています。活動表示は待機理由、試行、残り時間を示します。ランチャーのログは `logs/api/start.js/latest`、関連セッションは `logs/sessions/` です。Pinokio の起動問題は [README](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#pinokio-が-open-web-ui-まで進まない)を参照してください。
 
 ## 台本生成
 

@@ -2,7 +2,7 @@
 
 Everything the web interface does is an HTTP call, so the app can be scripted. This page shows
 the common tasks with examples. The **complete list of all 181 routes**, generated from the
-code, is in the README's [API reference](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#api-reference); the interactive docs are
+code, is in the README's [API reference](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#api-reference); the interactive docs are
 at `/docs` and the OpenAPI schema at `/openapi.json` on a running app.
 
 ## Basics
@@ -11,7 +11,7 @@ at `/docs` and the OpenAPI schema at `/openapi.json` on a running app.
   examples below use `http://127.0.0.1:4200`.
 - **Authentication:** off by default. If you set `ALEXANDRIA_AUTH_PASSWORD`, every request
   needs HTTP Basic credentials — see the README's
-  [Authentication](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#authentication-optional) section.
+  [Authentication](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#authentication-optional) section.
 - **Background tasks:** long jobs start in the background. Poll
   `GET /api/status/<task>` until `running` is false, or `GET /api/status/eta` for the progress and
   time left of whatever is running.
@@ -137,6 +137,17 @@ curl -X POST http://127.0.0.1:4200/api/generate_personas \
 curl http://127.0.0.1:4200/api/status/persona
 curl -X POST http://127.0.0.1:4200/api/cancel_persona
 ```
+
+Advanced persona generation includes settled character states. `GET /api/voice_config/snapshot` returns `voices[].persona_states`, each with a server-generated `version_id`, original source range, a `segment_sha256` fingerprint of that state's own segment, and `current` (whether the saved version is the persona of the state as the script now reads). Generated state personas live in `config[speaker].versions[version_id]` and carry `persona_state` provenance, which only generation and recovery set: a save may keep it but never introduce or change it, and ids of the form `state_<24 hex>` are reserved. `POST /api/voices/{speaker}/versions/{id}/select` refuses state versions; apply them on the voice timeline.
+
+To regenerate one state, POST `/api/generate_personas` with `speaker`, `state_version` and the current snapshot's `book_token`; advanced processing is enabled automatically. A state request cannot combine an age override. POST `/api/persona/recover` accepts the same state selector/token for saving validated persona JSON and optionally resuming its preview.
+
+Candidate creation/selection/favorite and approval/audit endpoints accept optional `version_id` and `book_token` fields to act on a state version. Candidate deletion accepts these as query parameters. State actions require the current token and validated source identity; omitted version selectors retain the legacy character-level behavior. `POST /api/suggest_voices` accepts `state_version`, `book_token` and exactly one character in `characters` to match using only that state's evidence/persona. Save/select those suggestions through the version-scoped candidate endpoints.
+
+State-card form edits use the existing revision-guarded `/api/voice_config/save`, retaining the parent entry and its sibling versions. `/api/voices/{speaker}/version_timeline` remains an explicit application step; generated state versions must match their current script and an exact chunk boundary. Stale, missing, ambiguous or merged boundaries return a conflict rather than guessing a location.
+
+Both full-config save endpoints also reject invalid generated-state timeline boundaries and removal of an applied version. Ordinary edits that retain an existing stale timeline remain supported. Generic version saves must retain current generated provenance when overwriting a state ID; saving a new manual copy of the base does not copy generated-state provenance.
+
 
 ## Chunks and rendering
 
@@ -310,7 +321,17 @@ chunks = requests.get(f"{BASE}/api/chunks").json()
 requests.post(f"{BASE}/api/generate_batch_fast", json={"indices": [c["id"] for c in chunks]})
 wait_for("audio")
 
-requests.post(f"{BASE}/api/merge")
+integrity = requests.get(f"{BASE}/api/editor/integrity")
+integrity.raise_for_status()
+integrity = integrity.json()
+if integrity['status'] != 'verified':
+    print(integrity)  # inspect differences or the unavailable-source reason
+    if input('Continue without a verified source match? [yes/no] ') != 'yes':
+        raise SystemExit('Merge declined')
+response = requests.post(f"{BASE}/api/merge", json={
+    'integrity_confirmation': integrity['snapshot']
+})
+response.raise_for_status()  # changed source/book/chunks require a fresh check
 wait_for("audio")
 with open("audiobook.mp3", "wb") as f:
     f.write(requests.get(f"{BASE}/api/audiobook").content)
@@ -349,5 +370,80 @@ await fetch(`${BASE}/api/generate_batch_fast`, {
 });
 await waitFor("audio");
 
-await fetch(`${BASE}/api/merge`, { method: "POST" });
+const integrityResponse = await fetch(`${BASE}/api/editor/integrity`);
+if (!integrityResponse.ok) { throw new Error('Source check failed'); }
+const integrity = await integrityResponse.json();
+if (integrity.status !== 'verified') {
+  console.log(integrity); // inspect differences or the unavailable-source reason
+  if (!window.confirm('Continue without a verified source match?')) {
+    throw new Error('Merge declined');
+  }
+}
+const mergeResponse = await fetch(`${BASE}/api/merge`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ integrity_confirmation: integrity.snapshot })
+});
+if (!mergeResponse.ok) { throw new Error('Merge refused; check the current snapshot again'); }
 ```
+
+`POST /api/merge` accepts a bodyless request only when the current editor text
+matches the selected original source. Differences or unavailable provenance
+return HTTP 409. Inspect `GET /api/editor/integrity` and explicitly confirm its
+current `snapshot` to proceed; the server rechecks it before exporting. A saved
+script-JSON book without its original source remains unavailable and requires
+confirmation on each merge. This check compares text, not the words in WAVs.
+
+
+### Optional generated speech verification
+
+Save `tts.speech_verification: {"enabled": true}` through the configuration API
+to check subsequent generated takes. It defaults to off. Initial coverage is
+English mono audio using a cached Linux CPU whisper.cpp Small.en runtime and
+a distinct Large-v3 checkpoint for stronger confirmation. Nothing downloads
+automatically. Missing resources, unsupported inputs and finite evidence limits
+produce explicit unavailable results. Checks add CPU time and RAM; ASR and
+short-line acoustic evidence still need listening review.
+
+The check compares the finished encoded take with the exact text observed at
+the synthesis API, including pronunciation substitutions. A confirmed material
+missing or extra passage rejects the new attempt while preserving the prior
+selected take. Other discrepancies remain review evidence. Authored repetitions
+and ambiguous numerical/pronunciation regions are retained.
+
+`GET /api/chunks` and `/api/chunks/status` expose bounded `speech_verification`
+metadata only when the input, UID, book and selected take still match. A quick
+file-version check hides replaced or missing audio without hashing/decoding a
+whole book. `speech_verification_failure` describes a rejected attempt separately
+from the selected take. `/api/chunks/quality` exposes speech review categories.
+An incomplete or unavailable recheck is recorded in `speech_verification_recheck`
+without erasing completed evidence for the unchanged selected take.
+These reads do not start a check. The Editor inspector shows the exact input,
+counts, diagnostic excerpts, costs, verifier identities and any abbreviation.
+
+To recheck one saved take, send `POST /api/chunks/{index}/speech_verification`
+with `expected_book_token`, `expected_uid` and `expected_audio_revision` from
+the current chunk snapshot. The take must have a current recorded synthesis
+input and finished-audio hash; older or unproven takes require regeneration with
+checks enabled. The CPU task hashes the selected audio, runs fresh bounded
+verification, and conditionally saves the result only if the book, row, inputs,
+take and bytes remain unchanged. It returns a compact `receipt` and a bounded
+fresh `report`. Rechecking retains the selected audio even when it finds a
+content defect. No separate historical report cache is created.
+
+Use `POST /api/speech_verification/cancel` to request cancellation and
+`GET /api/status/speech_verification` to inspect task state. The claim remains
+owned until provider descendants and private scratch have been cleaned up,
+including after the initiating HTTP request disconnects. CPU ASR shares one
+close-owned private lease with word timing, so a busy provider reports unavailable.
+
+Editor Undo uses the `undo_token` returned by `DELETE /api/chunks/{index}`.
+Send that token, the returned `deleted` object as `chunk`, and the original
+`at_index` to `POST /api/chunks/restore` within 60 seconds. A receipt can restore
+only its original deletion in the same active book generation, once; stale,
+modified or repeated requests return 409.
+
+Batch upload callers can use `POST /api/upload?select_active=false` to store a
+source without changing the active book. Ordinary uploads select it by default.
+
+DELETE `/api/voices/{speaker}/versions/{version_id}?book_token=...` removes only the saved version. It requires current book/source identity and refuses an active version or one referenced by the applied timeline. Audio files, base settings and sibling versions are retained.

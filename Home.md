@@ -9,17 +9,17 @@ and how; the user-guide pages say how to use the app.
 
 ## Start here
 
-- **Use the app:** [Install](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#installation), connect an LLM, then follow
-  [Your first audiobook](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#your-first-audiobook). Start with the original
-  [short sample](https://github.com/on22s/alexandria-audiobook2/blob/db9d549eceeb883e6342a9285e43ff3946e53ffc/docs/examples/first-book.txt), assign CustomVoice presets, render, merge and
+- **Use the app:** [Install](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#installation), connect an LLM, then follow
+  [Your first audiobook](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#your-first-audiobook). Start with the original
+  [short sample](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/docs/examples/first-book.txt), assign CustomVoice presets, render, merge and
   download an MP3 before trying a full book.
-- **中文入门：**[安装与第一本有声书](https://github.com/on22s/alexandria-audiobook2/blob/main/README_CN.md#安装)。本 Wiki 的详细页面目前为英文。
+- **中文入门：**[安装与第一本有声书](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_CN.md#从这里开始)。本 Wiki 的详细页面目前为英文。
 - **Research or develop:** the [research pages below](#research),
-  [GOALS](https://github.com/on22s/alexandria-audiobook2/blob/main/GOALS.md), [RECIPES](https://github.com/on22s/alexandria-audiobook2/blob/main/RECIPES.md) and
-  [contributor instructions](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#contributing) preserve the measurements,
+  [GOALS](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/GOALS.md), [RECIPES](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/RECIPES.md) and
+  [contributor instructions](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#contributing) preserve the measurements,
   reproduction steps and development workflow. None is a prerequisite for making a book.
 
-- **日本語：**[日本語 Wiki](Home-JA)と[インストール・最初のオーディオブック](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#インストール)。
+- **日本語：**[日本語 Wiki](Home-JA)と[インストール・最初のオーディオブック](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#インストール)。
 
 ## Using the app
 

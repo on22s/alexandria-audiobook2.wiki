@@ -3,13 +3,12 @@
 **Start here**
 
 - [Home](Home)
-- [Install and first audiobook](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#installation)
-- [中文入门](https://github.com/on22s/alexandria-audiobook2/blob/main/README_CN.md#安装)
+- [Install and first audiobook](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#installation)
+- [中文入门](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_CN.md#从这里开始)
+- [日本語ホーム](Home-JA)
+- [日本語でインストール](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README_JA.md#インストール)
 - [Setup and serving](Setup-and-Serving)
 - [Troubleshooting](Troubleshooting)
-
-- [日本語ホーム](Home-JA)
-- [日本語でインストール](https://github.com/on22s/alexandria-audiobook2/blob/751e8fdea085d3d6d03a6fd3fcc95feaae835d17/README_JA.md#インストール)
 
 **Make an audiobook**
 

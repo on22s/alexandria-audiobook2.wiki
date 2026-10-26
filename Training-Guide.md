@@ -6,7 +6,7 @@ a consistent identity and still follows delivery instructions for emotion.
 > **Start from the measured recipe below, not from older tables.** A learning rate of **5e-6
 > makes voices run away**: in 2 of 2 tests the voice never stopped talking, while 3 of 3 at
 > 1e-6 stopped correctly. The training loss does not show this — only the generated audio
-> does. Evidence: [RECIPES.md](https://github.com/on22s/alexandria-audiobook2/blob/main/RECIPES.md) §"Voice adapters".
+> does. Evidence: [RECIPES.md](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/RECIPES.md) §"Voice adapters".
 
 ## The recipe that works
 
@@ -108,7 +108,7 @@ audio itself (see [Emotional range](#emotional-range)).
 
 The Voice Lab tab turns audiobooks into named LoRA voices in bulk: the Preparer aligns an
 audiobook with its text, then deduplication, batch training, profiling and naming follow. See
-the README's [Web interface](https://github.com/on22s/alexandria-audiobook2/blob/main/README.md#web-interface) section.
+the README's [Web interface](https://github.com/on22s/alexandria-audiobook2/blob/c2ce4619462c80db74a15e9be8089aa875ee9e1d/README.md#web-interface) section.
 
 ### What a dataset looks like on disk
 
